@@ -2,53 +2,67 @@
 <html lang="zh-CN">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=5,user-scalable=yes">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
 <title>恒大华府 11 号楼 · 二层结构平面图</title>
 <style>
   :root{--bg:#0f1216;--panel:#171c23;--line:#2a323d;--txt:#e6edf3;--dim:#8b98a8;--acc:#4aa3ff;}
-  *{box-sizing:border-box}
-  body{margin:0;background:var(--bg);color:var(--txt);
-       font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif;}
-  header{padding:14px 18px;background:var(--panel);border-bottom:1px solid var(--line);
-         display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
-  h1{font-size:16px;margin:0;font-weight:600}
-  h1 small{display:block;font-size:11px;color:var(--dim);font-weight:400;margin-top:3px}
-  .legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--dim)}
-  .legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:5px;vertical-align:-2px}
-  .bar{display:flex;gap:8px}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent;min-width:0}
+  html,body{height:100%;margin:0;overflow:hidden}
+  body{display:flex;flex-direction:column;overflow-x:hidden;background:var(--bg);color:var(--txt);
+       font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  header{flex:0 0 auto;padding:10px 14px;background:var(--panel);
+         border-bottom:1px solid var(--line)}
+  .t{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+  h1{font-size:15px;margin:0;font-weight:600}
+  h1 small{font-size:11px;color:var(--dim);font-weight:400;margin-left:6px}
+  .row{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:7px}
+  .legend{display:flex;gap:11px;flex-wrap:wrap;font-size:11.5px;color:var(--dim)}
+  .legend i{display:inline-block;width:11px;height:11px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+  .bar{display:flex;gap:6px;margin-left:auto}
   .bar button{background:#232a33;color:var(--txt);border:1px solid var(--line);
-              border-radius:8px;padding:7px 13px;font-size:13px;cursor:pointer}
-  .bar button:hover{border-color:var(--acc);color:var(--acc)}
-  #stage{position:relative;height:calc(100vh - 132px);overflow:hidden;
-         background:#fff;margin:10px;border-radius:10px;cursor:grab}
+              border-radius:7px;padding:6px 11px;font-size:12.5px;cursor:pointer;
+              min-height:34px}
+  .bar button:active{background:#2e3742}
+  #stage{flex:1 1 auto;position:relative;overflow:hidden;background:#fff;
+         margin:8px;border-radius:9px;cursor:grab;touch-action:none}
   #stage.drag{cursor:grabbing}
-  #wrap{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;
-        transform-origin:0 0;will-change:transform}
-  #wrap svg{width:100%;height:100%}
-  footer{padding:10px 18px;font-size:12px;color:var(--dim);line-height:1.7;
-         background:var(--panel);border-top:1px solid var(--line)}
+  #wrap{position:absolute;left:0;top:0;transform-origin:0 0;will-change:transform}
+  footer{flex:0 0 auto;width:100%;max-width:100%;padding:8px 14px 12px;
+         font-size:11.5px;color:var(--dim);line-height:1.65;
+         background:var(--panel);border-top:1px solid var(--line);
+         max-height:26vh;overflow-y:auto;overflow-x:hidden;
+         white-space:normal;word-break:break-word;overflow-wrap:anywhere;
+         -webkit-hyphens:auto}
   footer b{color:#ff7755}
-  @media(max-width:640px){h1{font-size:14px}#stage{height:calc(100vh - 190px)}footer{font-size:11px}}
+  @media(max-width:640px){
+    h1{font-size:13.5px} h1 small{font-size:10px}
+    .legend{font-size:10.5px;gap:8px}
+    footer{font-size:10px;max-height:20vh}
+    #stage{margin:5px;border-radius:7px}
+  }
 </style>
 </head>
 <body>
 <header>
-  <h1>恒大华府 A 区 11 号楼 · 二层结构平面图
-    <small>图号 98-423Y4-15 ｜ 比例 1:150 ｜ 2007.5</small></h1>
-  <div class="legend">
-    <span><i style="background:#b03030"></i>框架柱（承重）</span>
-    <span><i style="background:#1f6fb2"></i>框架梁（承重）</span>
-    <span><i style="background:#bbbbbb"></i>轴线</span>
-    <span><i style="background:#e8b923"></i>板内钢筋</span>
-  </div>
-  <div class="bar">
-    <button onclick="zoom(1.25)">放大 +</button>
-    <button onclick="zoom(0.8)">缩小 −</button>
-    <button onclick="reset()">复位</button>
+  <div class="t"><h1>恒大华府 A 区 11 号楼 · 二层结构平面图
+    <small>图号 98-423Y4-15｜1:150｜2007.5</small></h1></div>
+  <div class="row">
+    <div class="legend">
+      <span><i style="background:#b03030"></i>框架柱（承重）</span>
+      <span><i style="background:#1f6fb2"></i>框架梁（承重）</span>
+      <span><i style="background:#bbbbbb"></i>轴线</span>
+      <span><i style="background:#e8b923"></i>板内钢筋</span>
+    </div>
+    <div class="bar">
+      <button onclick="zoom(1.3)">＋</button>
+      <button onclick="zoom(0.77)">－</button>
+      <button onclick="fitW()">整图</button>
+      <button onclick="fit1()">1:1</button>
+    </div>
   </div>
 </header>
 
-<div id="stage"><div id="wrap"><svg id="dwg" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" width="3600" height="1511" viewBox="0 0 3600 1511" font-family="PingFang SC,Helvetica,Arial,sans-serif">
+<div id="stage"><div id="wrap"><svg id="dwg" xmlns="http://www.w3.org/2000/svg" width="3600" height="1511" viewBox="0 0 3600 1511" font-family="PingFang SC,Helvetica,Arial,sans-serif">
 <rect width="3600" height="1511" fill="#ffffff"/>
 <line x1="1053.9" y1="268.1" x2="1053.9" y2="-180.8" stroke="#bbbbbb" stroke-width="1.0"/>
 <line x1="2605.0" y1="268.1" x2="2605.0" y2="-180.8" stroke="#bbbbbb" stroke-width="1.0"/>
@@ -1009,40 +1023,73 @@
 </svg></div></div>
 
 <footer>
-  <b>⚠ 承重红线：</b>红色实心方块是框架柱，蓝色线是框架梁，两者与楼板构成整栋楼的承重体系，任何拆改、开洞、包管都不能损伤。<br>
-  结构图上未画出的墙体为填充墙（非承重），但拆改前仍须取得物业书面批准并由结构工程师现场确认。<br>
-  本页由原始 DWG 工程图（恒大华府 A 地块花园洋房 9、11、17、19、25、27 号楼）按图层还原，矢量无损，可无限放大。
+  <b>⚠ 承重红线：</b>红色实心块＝框架柱，蓝线＝框架梁，与楼板共同承重，拆改开洞不得损伤。未绘出的墙为填充墙（非承重），动工前仍须物业书面批准＋结构工程师现场确认。<br>
+原始 DWG（恒大华府 A 地块花园洋房 9、11、17、19、25、27 号楼）按图层还原，矢量可无限放大。拖动平移，双指／按钮缩放。
 </footer>
 
 <script>
-let sx=1, sy=1, ox=0, oy=0;
+const SVG_W=3600, SVG_H=1510;
 const stage=document.getElementById('stage'), wrap=document.getElementById('wrap');
-function apply(){wrap.style.transform=`translate(${ox}px,${oy}px) scale(${sx})`;}
-function zoom(f){sx*=f; sy*=f; apply();}
-function reset(){sx=sy=1; ox=oy=0; apply();}
+let s=1, ox=0, oy=0;
+function apply(){wrap.style.transform=`translate(${ox}px,${oy}px) scale(${s})`;}
+function zoom(f){
+  const r=stage.getBoundingClientRect();
+  const cx=r.width/2, cy=r.height/2;
+  const ns=Math.min(Math.max(s*f,0.1),14);
+  ox = cx - (cx-ox)*(ns/s);
+  oy = cy - (cy-oy)*(ns/s);
+  s=ns; apply();
+}
+function fitW(){
+  const r=stage.getBoundingClientRect();
+  let base=Math.min(r.width/SVG_W, r.height/SVG_H);
+  // 手机竖屏：横条图在窄容器里太小，默认放大约 1.7 倍，仍可看到大半张图
+  const boost = (r.width<640 && (r.width/r.height)<0.9) ? 1.7 : 1;
+  s=Math.min(base*boost, 14);
+  ox=(r.width-SVG_W*s)/2; oy=(r.height-SVG_H*s)/2; apply();
+}
+function fit1(){ s=1; ox=0; oy=0; apply(); }
+window.addEventListener('load', fitW);
+window.addEventListener('resize', fitW);
+
+// 鼠标滚轮缩放
 stage.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?1.12:0.89);},{passive:false});
+// 鼠标拖动
 let down=false,px=0,py=0;
 stage.addEventListener('mousedown',e=>{down=true;px=e.clientX;py=e.clientY;stage.classList.add('drag')});
 window.addEventListener('mouseup',()=>{down=false;stage.classList.remove('drag')});
 window.addEventListener('mousemove',e=>{if(!down)return;ox+=e.clientX-px;oy+=e.clientY-py;px=e.clientX;py=e.clientY;apply()});
-// 触摸双指缩放 + 单指拖动
-let td=0,tx0=0,ty0=0;
+// 触摸
+let td=0,tx=0,ty=0,moved=false;
 stage.addEventListener('touchstart',e=>{
-  if(e.touches.length===2){td=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,
-                                          e.touches[0].clientY-e.touches[1].clientY);}
-  else if(e.touches.length===1){tx0=e.touches[0].clientX;ty0=e.touches[0].clientY;}
+  if(e.touches.length===2){
+    td=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+  }else if(e.touches.length===1){
+    tx=e.touches[0].clientX; ty=e.touches[0].clientY; moved=false;
+  }
 },{passive:true});
 stage.addEventListener('touchmove',e=>{
   if(e.touches.length===2){
-    const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,
-                       e.touches[0].clientY-e.touches[1].clientY);
-    if(td){zoom(d/td);} td=d;
-  } else if(e.touches.length===1){
-    const t=e.touches[0]; ox+=t.clientX-tx0; oy+=t.clientY-ty0; tx0=t.clientX; ty0=t.clientY; apply();
+    const d=Math.hypot(e.touches[0].clientX-e.touches[1].clientX,e.touches[0].clientY-e.touches[1].clientY);
+    if(td) zoom(d/td);
+    td=d; moved=true;
+  }else if(e.touches.length===1){
+    const t=e.touches[0];
+    const dx=t.clientX-tx, dy=t.clientY-ty;
+    if(Math.abs(dx)+Math.abs(dy)>3) moved=true;
+    ox+=dx; oy+=dy; tx=t.clientX; ty=t.clientY; apply();
   }
   e.preventDefault();
 },{passive:false});
-stage.addEventListener('touchend',()=>{td=0;},{passive:true});
+stage.addEventListener('touchend',e=>{
+  if(td===0 && !moved && e.changedTouches.length===1){
+    const r=stage.getBoundingClientRect();
+    const cx=e.changedTouches[0].clientX-r.left, cy=e.changedTouches[0].clientY-r.top;
+    const ns=Math.min(s*1.8,14);
+    ox = cx-(cx-ox)*(ns/s); oy = cy-(cy-oy)*(ns/s); s=ns; apply();
+  }
+  td=0;
+},{passive:true});
 </script>
 </body>
 </html>
